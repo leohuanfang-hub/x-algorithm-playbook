@@ -2,7 +2,7 @@
 
 What X's open-source For You algorithm does today, in plain English, with the exact source for each rule.
 
-- **Code version:** [xai-org/x-algorithm @ 269340c](https://github.com/xai-org/x-algorithm/tree/269340ce2eb8ca785bafa4f2c17a2e8b752bccd3) (November 21, 2026). The parameter file says it was last synced with production on November 20, 2026, at 16:00:34 UTC.
+- **Code version:** [xai-org/x-algorithm @ 52d4598](https://github.com/xai-org/x-algorithm/tree/52d45989090e63992ba04e4f6cfccd73bf8cc05c) (November 25, 2026). The parameter file says it was last synced with production on November 24, 2026, at 16:00:39 UTC.
 - **How to read the weights:** each weight multiplies the model's *predicted probability* that this viewer takes the action. It does not multiply raw counts. One report does not cancel 234 likes ([README, August 14 update](https://github.com/xai-org/x-algorithm/blob/862a1235ca4d743cc48211309ebbbcc1a5a540a3/README.md#notable-updates)).
 - **Confidence:** "Code" means read in the source. "X staff" means a public post by X staff. "Inference" means our reading of what the code implies, not proven.
 
@@ -52,6 +52,8 @@ A post enters the video index only if the post itself carries the video; quoted 
 An account classified as low-quality AI content gets a newly applied "SpamHighRecall" label for 7 days, which removes its posts from recommendations to non-followers. Accounts above a follower threshold skip this check; the public threshold is a placeholder ("a mock value to reduce gaming"). ([enforcement_user.yaml L118-129](https://github.com/xai-org/x-algorithm/blob/6258a1549ef808be88fba83d3b2d58364b587ee0/abuse-enforcement-service/service-lib/rules/enforcement_user.yaml#L118-L129))
 
 The rule skips accounts already carrying the label; the change does not prove that existing labels expire sooner. Other spam rules can use different durations.
+
+Since November 24, the enforcement service skips any action on a reply whose parent post mentions the replier in its own typed text (an invited reply). Being tagged by name means your reply to that post is not acted on by these automated rules; replies to people who did not tag you are judged as before. ([safety_checks.rs L188-217](https://github.com/xai-org/x-algorithm/blob/52d45989090e63992ba04e4f6cfccd73bf8cc05c/abuse-enforcement-service/service-lib/src/safety_checks.rs#L188-L217))
 
 ## 7. Links: no hard-coded penalty (Code + X staff + Inference)
 
