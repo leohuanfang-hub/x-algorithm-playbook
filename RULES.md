@@ -2,7 +2,7 @@
 
 What X's open-source For You algorithm does today, in plain English, with the exact source for each rule.
 
-- **Code version:** [xai-org/x-algorithm @ e19d150](https://github.com/xai-org/x-algorithm/tree/e19d150d054046b0df526ebd21ac50d818167626) (December 5, 2026). Both parameter files say they were last synced with production on December 4, 2026, at 16:00:31 UTC.
+- **Code version:** [xai-org/x-algorithm @ 0045f53](https://github.com/xai-org/x-algorithm/tree/0045f531483f4797cfba9f326aa1faec5931761d) (December 11, 2026). Both parameter files say they were last synced with production on December 10, 2026, at 16:00:53 UTC.
 - **How to read the weights:** each weight multiplies the model's *predicted probability* that this viewer takes the action. It does not multiply raw counts. One report does not cancel 234 likes ([README, August 14 update](https://github.com/xai-org/x-algorithm/blob/862a1235ca4d743cc48211309ebbbcc1a5a540a3/README.md#notable-updates)).
 - **Confidence:** "Code" means read in the source. "X staff" means a public post by X staff. "Inference" means our reading of what the code implies, not proven.
 
@@ -82,6 +82,10 @@ Soliciting engagement ("I'll follow everyone who replies") 3 or more times remov
 ## 11. Posts labeled as driving engagement artificially lose that credit (Code)
 
 An automated system can label a post as trying to drive replies, shares or clicks. From December 4, 2026 the ranker removes the matching predicted action from that post's score, and the Under the Hood page shows the label ([engagement_labels.rs L9-L23](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/home-mixer/scorers/vm_ranker_engagement_labels.rs#L9-L23), [value_model.rs L216-L240](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/vm-ranker/scoring/value_model.rs#L216-L240), [under_the_hood labels L105-L120](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/under-the-hood/strato/lib/underTheHoodLabels.strato#L105-L120)). How the detector decides is not in the repo. A separate demotion for out-of-network posts with many reposts per like or unusually high predicted link opens (score ×0.3) exists but is off ([negativity_demotion.rs L16-L80](https://github.com/xai-org/x-algorithm/blob/e19d150d054046b0df526ebd21ac50d818167626/vm-ranker/scoring/negativity_demotion.rs#L16-L80)).
+
+## 12. The same post or media file shows once per refresh (Code)
+
+Since December 10, 2026 the ranker removes a candidate whose original post, quoted post, media or identical media file (MD5 hash) already appears in a higher-scored candidate in the same refresh ([content_dedup.rs L14-L100](https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/vm-ranker/scoring/content_dedup.rs#L14-L100), switch [vm-ranker params.rs L352-L363](https://github.com/xai-org/x-algorithm/blob/0045f531483f4797cfba9f326aa1faec5931761d/vm-ranker/params.rs#L352-L363)). Reusing an image or video file that others already posted, or quoting a post many others are quoting, means competing for one slot. Upload your own media.
 
 ## Known unknowns
 
